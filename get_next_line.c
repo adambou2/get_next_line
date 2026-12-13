@@ -6,61 +6,46 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:27:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/13 09:50:10 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/13 18:28:27 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*ft_substr(char const *s, unsigned int start, size_t len)
+static char	*join(char *stash, char *buff)
 {
-	char	*str;
-	size_t	i;
-	size_t	slen;
+	char	*tmp;
 
-	if (!s)
-		return (NULL);
-	slen = ft_strlen(s);
-	if (start >= slen)
-		return (ft_strdup(""));
-	if (len > slen - start)
-		len = slen - start;
-	str = malloc(len + 1);
-	if (!str)
-		return (NULL);
-	i = 0;
-	while (i < len)
-	{
-		str[i] = s[start + i];
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
+	tmp = ft_strjoin(stash, buff);
+	free(stash);
+	return (tmp);
 }
 
 static char	*get_line(int fd, char *stash)
 {
-	char	*buf;
-	char	*tmp;
+	char	*buff;
 	int		bytes;
 
-	buf = malloc((size_t)BUFFER_SIZE + 1);
-	if (!buf)
-		return (free(stash), NULL);
+	buff = malloc((size_t)BUFFER_SIZE + 1);
+	if (!buff)
+	{
+		free(stash);
+		return (NULL);
+	}
 	bytes = 1;
 	while (bytes > 0 && ft_strchr(stash, '\n') < 0)
 	{
-		bytes = read(fd, buf, BUFFER_SIZE);
+		bytes = read(fd, buff, BUFFER_SIZE);
 		if (bytes < 0)
-			return (free(buf), free(stash), NULL);
-		buf[bytes] = '\0';
-		tmp = ft_strjoin(stash, buf);
-		free(stash);
-		stash = tmp;
-		if (!stash)
-			break ;
+		{
+			free(buff);
+			free(stash);
+			return (NULL);
+		}
+		buff[bytes] = '\0';
+		stash = join(stash, buff);
 	}
-	free(buf);
+	free(buff);
 	return (stash);
 }
 

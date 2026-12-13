@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:28:58 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/13 09:49:40 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/13 18:20:49 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,55 +31,29 @@ int	ft_strchr(const char *s, int c)
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*str;
-	size_t	total;
 	size_t	i;
+	size_t	j;
 
-	i = 0;
 	if (!s1 && !s2)
 		return (NULL);
 	if (!s1)
 		return (ft_strdup(s2));
 	if (!s2)
 		return (ft_strdup(s1));
-	total = ft_strlen(s1) + ft_strlen(s2) + 1;
-	str = malloc(total * sizeof (char));
+	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!str)
 		return (NULL);
-	while (i < total)
-	{
-		str[i] = 0;
-		i++;
-	}
-	ft_strlcat(str, s1, total);
-	ft_strlcat(str, s2, total);
-	return (str);
-}
-
-size_t	ft_strlcat(char *dst, const char *src, size_t size)
-{
-	size_t	i;
-	size_t	j;
-	size_t	srclen;
-	size_t	dstlen;
-
-	srclen = ft_strlen(src);
-	dstlen = 0;
-	while (dstlen < size && dst[dstlen])
-		dstlen++;
 	i = 0;
-	j = dstlen;
-	if (size == 0)
-		return (srclen);
-	if (size <= j)
-		return (srclen + size);
-	while (src[i] && i < size - dstlen - 1)
+	while (s1[i])
 	{
-		dst[j] = src[i];
+		str[i] = s1[i];
 		i++;
-		j++;
 	}
-	dst[j] = '\0';
-	return (dstlen + srclen);
+	j = 0;
+	while (s2[j])
+		str[i++] = s2[j++];
+	str[i] = '\0';
+	return (str);
 }
 
 size_t	ft_strlen(const char *s)
@@ -106,6 +80,32 @@ char	*ft_strdup(const char *s)
 	while (s[i])
 	{
 		str[i] = s[i];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
+}
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*str;
+	size_t	i;
+	size_t	slen;
+
+	if (!s)
+		return (NULL);
+	slen = ft_strlen(s);
+	if (start >= slen)
+		return (ft_strdup(""));
+	if (len > slen - start)
+		len = slen - start;
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		str[i] = s[start + i];
 		i++;
 	}
 	str[i] = '\0';
