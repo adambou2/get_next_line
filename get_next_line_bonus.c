@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:27:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/14 13:44:16 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:33:00 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,10 @@ static char	*rest(char *stash)
 
 	i = ft_strchr(stash, '\n');
 	if (i < 0 || !stash[i + 1])
-		return (free(stash), NULL);
+	{
+		free(stash);
+		return (NULL);
+	}
 	rest = ft_strdup(stash + i + 1);
 	free(stash);
 	return (rest);
