@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:27:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/14 16:23:05 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/14 22:11:03 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ static char	*join(char *stash, char *buff)
 
 static char	*get_line(int fd, char *stash)
 {
-	char	*buff;
-	int		bytes;
+	char		*buff;
+	size_t		bytes;
 
 	buff = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buff)
