@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:27:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/12/13 18:32:28 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/12/14 13:44:16 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static char	*get_next(char *stash)
 	return (ft_substr(stash, 0, i + 1));
 }
 
-static char	*trim_stash(char *stash)
+static char	*rest(char *stash)
 {
 	int		i;
 	char	*rest;
@@ -89,6 +89,6 @@ char	*get_next_line(int fd)
 		stash[fd] = NULL;
 		return (NULL);
 	}
-	stash[fd] = trim_stash(stash[fd]);
+	stash[fd] = rest(stash[fd]);
 	return (line);
 }
